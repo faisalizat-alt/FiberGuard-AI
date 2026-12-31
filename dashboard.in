@@ -1,0 +1,93 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>FiberGuard AI · Optical monitoring lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#162741;font:16px/1.5 system-ui,-apple-system,sans-serif;--blue:#2357cd;--line:#e0e6ef;--mut:#536982}header{background:white;border-bottom:1px solid var(--line)}main,nav{width:min(1260px,94%);margin:auto}nav,.row,.brand,.tools{display:flex;align-items:center;gap:14px}nav{min-height:74px;gap:26px}.brand{font-size:22px;font-weight:750;letter-spacing:-.9px;gap:8px}.brand b{color:var(--blue)}button,input,select{font:inherit;color:inherit;border:1px solid #d5dfea;background:white;border-radius:9px;font-size:14px;padding:9px 13px}button,select,input[type=range]{cursor:pointer}button:hover{background:#eef4ff}button{font-weight:600}button.active,.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#1747af}nav button,nav button.active{border:none;border-radius:0;padding:25px 2px;background:white;color:var(--mut)}nav button.active{box-shadow:inset 0 -3px var(--blue);color:var(--blue)}.right{margin-left:auto}main{padding:30px 0}h1,h2,p{margin:0}h1{font-size:31px;letter-spacing:-1px}h2{font-size:18px;letter-spacing:-.4px}small,.sub{font-size:14px;color:var(--mut)}.pill{font-weight:600;font-size:13px;padding:5px 10px;border-radius:7px;display:inline-block;background:#eaf1ff;color:#2357bd;white-space:nowrap}.flag{background:#fff0e9;color:#b4451a}.ok{background:#dcf6ee;color:#106954}.metrics,.grid,.twocol{display:grid;gap:18px;margin-top:22px;grid-template-columns:repeat(4,1fr)}section,.card{min-width:0;background:white;border-radius:15px;border:1px solid var(--line);box-shadow:0 2px 4px #173e6504;padding:21px}.card strong{display:block;font-size:30px;letter-spacing:-1px;margin:5px 0}.card{position:relative;overflow:hidden}.mini{position:absolute;right:12px;top:36px;width:35%;height:50px}.grid{grid-template-columns:minmax(0,1.95fr) minmax(320px,1fr);align-items:start}.twocol{grid-template-columns:1fr 1fr}.wrap{flex-wrap:wrap}.tools{gap:8px;flex-wrap:wrap}.chart{width:100%;display:block;margin:15px 0}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut)}.legend span:before{content:'';display:inline-block;width:18px;border-top:3px solid var(--c);vertical-align:middle;margin-right:7px}.legend span.dash:before{border-top-style:dashed}.space{margin:14px 0}.queue{padding:0;overflow:hidden}.pad{padding:18px}.item{border:0;border-top:1px solid #edf0f5;border-radius:0;width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:13px 18px;gap:10px}.item small{display:block;font-weight:400}.item.chosen{box-shadow:inset 3px 0 var(--blue);background:#eef5ff}.grow{flex:1;min-width:0}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M1 2l5 5 5-5' stroke='%23536982' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:28px}input[type=range]{accent-color:var(--blue);padding:0;max-width:100%}input[type=checkbox]{accent-color:var(--blue)}.meter{height:7px;background:#edf2fa;border-radius:5px;overflow:hidden;margin:6px 0 12px}.meter div{height:100%;border-radius:5px}footer{padding:24px 0;color:var(--mut);font-size:14px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{background:#f2f6fb}button:disabled{opacity:.45;cursor:default}.tint{background:#f1f6ff;border-radius:10px;padding:15px;margin-top:16px}.shift{width:100%}[hidden]{display:none!important}
+@media(max-width:940px){.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}nav{gap:14px;flex-wrap:wrap}nav button{padding:12px 2px}.mini{max-width:100px}}
+@media(max-width:620px){nav{padding-top:12px}.brand{width:100%}nav .pill{position:absolute;right:3%;top:18px}main{padding:20px 0}.metrics,.grid,.twocol{gap:10px;margin-top:14px}.twocol{grid-template-columns:1fr}.mini{display:none}.card,section{padding:14px}.card strong{font-size:24px}h1{font-size:25px}.row{gap:8px}.card small{font-size:13px}.chart{min-width:560px}.tools{gap:5px}.right{margin-left:0}}
+</style>
+<header><nav><div class=brand><svg width=38 height=38 viewBox="0 0 40 40" aria-hidden=true><rect width="40" height="40" rx="11" fill="#2357cd"/><g stroke="white" stroke-width="2.3" fill="none"><path d="M7 26C20 26 17 10 31 10M7 31C23 31 20 16 31 16M7 20C17 20 15 5 29 5" transform="translate(1 2)"/></g></svg><span>FiberGuard <b>AI</b></span></div>
+<button id=monitor class=active onclick="tab(false)">Overview</button><button id=evaluate onclick="tab(true)">Model evaluation</button><span class="pill right">Synthetic demo</span></nav></header>
+<main><div class="row wrap"><div class=grow><h1 id=title>Optical health</h1><p class=sub>FTTH / GPON research lab · 24 hours of history · 6-hour outlook</p></div><button class=primary onclick="exportRows()">Export scores</button></div>
+<div id=cards class=metrics></div>
+<div class="row wrap space"><label for=cut>Alert threshold <b id=threshold></b></label><input id=cut type=range min=5 max=95 step=5 value=50 oninput="reset()"><small>Review links scoring at or above this value.</small><button class=right onclick="el('cut').value=50;reset()">Reset threshold</button></div>
+<div id=overview class=grid>
+<div><section><div class="row wrap"><h2 id=ont></h2><span id=pattern class=pill></span><label class="right sub"><input id=actual type=checkbox onchange="detail()"> Reveal outcome</label></div>
+<div id=status class=space></div><div class=legend><span style="--c:#245cdd">Received power</span><span class=dash style="--c:#7547d4">Forecast</span><span class=dash style="--c:#cb572a">Study limit</span><span id=future hidden style="--c:#078468">Actual</span></div>
+<div class=scroll id=plot></div><div id=outcome class=sub></div></section>
+<div class=twocol><section><h2>Risk score drivers</h2><p class="sub space">Largest contributions to the logistic model, in log-odds.</p><div id=drivers></div><small>Blue increases the score. Teal decreases it. These are associations, not physical diagnoses.</small></section>
+<section><h2>What if power shifts?</h2><p class="sub space">Adjust the last three readings to test the model’s sensitivity.</p><label for=shift>Change <b id=delta></b></label><input class=shift id=shift type=range min=-3 max=3 step=.1 value=0 oninput="scenario()"><div class=tint id=result></div><button class=space onclick="el('shift').value=0;scenario()">Reset scenario</button></section></div></div>
+<section class=queue><div class=pad><div class=row><h2 class=grow>Maintenance queue</h2><span class=pill id=total></span></div>
+<div class="tools space"><input id=search placeholder="Find ONT" class=grow aria-label="Search link" type=search oninput="filter()"><select id=scope aria-label="Filter links" onchange="filter()"><option>All links</option><option>Flagged</option><option>Below threshold</option><option>Gradual loss</option><option>Step loss</option><option>Intermittent</option><option>Stable</option></select></div><small>Sorted by six-hour risk score</small></div><div id=list></div><div class="row pad"><button id=prev onclick="start-=8;queue()">Previous</button><small id=pages class=grow></small><button id=next onclick="start+=8;queue()">Next</button></div></section></div>
+<div id=validation hidden><section><h2>Future low-power events</h2><p class="space sub">An event means at least one reading at or below −27 dBm over the next six hours. This illustrative limit is a simulation choice. It does not establish service interruption or an equipment specification.</p><div id=audit class=scroll></div><p id=interpret class=tint></p></section><div class=twocol><section><h2>Forecast error</h2><div id=error></div><p class=sub>Mean absolute error across six hourly forecasts. Lower is better. Persistence repeats the last reading.</p></section><section><h2>Pattern classification</h2><div id=classes class=scroll></div><p class=sub>Correct classifications by simulated pattern. Identifying an optical pattern does not identify its cause.</p></section></div><section class=space><h2>Study design</h2><p class=space>6,000 synthetic training traces and 1,500 independently generated test traces. Each represents one simulated optical network terminal (ONT). A logistic model scores future low power, a second classifies historical patterns, and ridge regression forecasts six power readings. All features use the first 24 hours only.</p><p>Threshold changes are exploratory. Actual outcomes are revealed for retrospective evaluation. No operator data, outage labels, field validation or automated maintenance actions are involved.</p></section></div>
+<footer>FiberGuard AI · Research prototype 1.0 · Faisal Rahman · Simulated optical telemetry only</footer></main>
+<script>
+const D=/*MODEL*/
+
+const el=id=>document.getElementById(id),sum=a=>a.reduce((s,x)=>s+x,0),avg=a=>sum(a)/a.length,pct=v=>(100*v).toFixed(1)+'%',limit=D.limit,rows=D.rows.sort((a,b)=>b.prob-a.prob),eventOf=r=>Math.min(...r.y)<=limit
+let current=rows.find(r=>r.id==='ONT-0420')||rows[0],start=0,filtered=rows,cut=.5
+function calc(x){
+ const d=x.slice(1).map((v,i)=>v-x[i]),u=avg(d)
+ const f=[x[23],(avg(x.slice(-3))-avg(x.slice(-9,-6)))/6,Math.sqrt(avg(d.map(v=>(v-u)**2))),-Math.min(...d),avg(x.slice(0,4))-avg(x.slice(-4)),x.filter(v=>v<=limit+1).length]
+ const c=f.map((v,i)=>(v-D.mean[i])/D.scale[i]*D.risk.w[0][i])
+ return {c,p:1/(1+Math.exp(-sum(c)-D.risk.b[0]))}
+}
+function tab(t){el('overview').hidden=t;el('validation').hidden=!t;el('title').textContent=t?'Model evaluation':'Optical health';el('monitor').classList.toggle('active',!t);el('evaluate').classList.toggle('active',t)}
+function scores(rule){
+ let tp=0,fp=0,fn=0,tn=0
+ rows.forEach(r=>rule(r)?eventOf(r)?tp++:fp++:eventOf(r)?fn++:tn++)
+ return {tp,fp,fn,tn}
+}
+function reset(){
+ cut=+el('cut').value/100;el('threshold').textContent=Math.round(cut*100)+'%'
+ const s=scores(r=>r.prob>=cut),b=D.report.baseline
+ const numbers=[['Simulated links','1,500','Held-out sample'],['Flagged links',s.tp+s.fp,'Review queue'],['Event recall',pct(s.tp/(s.tp+s.fn)),s.fn+' missed events'],['False alarm rate',pct(s.fp/(s.fp+s.tn)),s.fp+' false alarms']]
+ el('cards').innerHTML=numbers.map(([t,n,h],i)=>`<div class=card><small>${t}</small><strong>${n}</strong><small>${h}</small><svg class=mini viewBox="0 0 100 48"><title>Score distribution in ten bins</title>${Array.from({length:10},(_,j)=>{
+ let count=rows.filter(r=>Math.min(9,Math.floor(r.prob*10))===j&&[true,r.prob>=cut,eventOf(r),!eventOf(r)&&r.prob>=cut][i]).length
+ let height=Math.log1p(count)*6;return `<rect x="${10*j}" y="${46-height}" width="7" height="${height}" rx="2" fill="${['#567ee2','#7256d2','#16907d','#d77b44'][i]}"/>`}).join('')}</svg></div>`).join('')
+ el('audit').innerHTML='<table><tr><th>Rule</th><th>Detected</th><th>Missed</th><th>False alarms</th><th>True negatives</th><th>Precision</th><th>Recall</th></tr>'+[s,b].map((v,i)=>`<tr><td>${i?'Latest reading ≤ −27 dBm':'Model'}</td><td>${v.tp}</td><td>${v.fn}</td><td>${v.fp}</td><td>${v.tn}</td><td>${v.tp+v.fp?pct(v.tp/(v.tp+v.fp)):'—'}</td><td>${pct(v.tp/(v.tp+v.fn))}</td></tr>`).join('')+'</table>'
+ const first=rows.filter(r=>r.x[23]>limit&&eventOf(r))
+ el('interpret').textContent=`The model flags ${first.filter(r=>r.prob>=cut).length} of ${first.length} future events on links currently above the limit. Risk ROC AUC is ${D.report.auc.toFixed(3)} across all links.`
+ el('classes').innerHTML='<table>'+D.names.map((n,i)=>{let a=rows.filter(r=>r.actual===i);return `<tr><td>${n}</td><td>${a.filter(r=>r.guess===i).length} / ${a.length}</td></tr>`}).join('')+'</table>'
+ el('error').innerHTML=[D.report.mae,D.report.persistence_mae].map((v,i)=>`<p class=space>${i?'Persistence':'Ridge regression'} · <b>${v.toFixed(3)} dB</b></p><div class=meter><div style="background:#3261ce;width:${v*100}%"></div></div>`).join('')
+ filter(true);detail()
+}
+function filter(keep=false){
+ const term=el('search').value.trim().toUpperCase(),i=el('scope').selectedIndex
+ filtered=rows.filter(r=>r.id.includes(term)&&(i===0||i===1&&r.prob>=cut||i===2&&r.prob<cut||D.names[r.guess]===el('scope').value))
+ if(!keep&&filtered.length)choose(filtered[0].id)
+ let idx=filtered.indexOf(current)
+ if(idx<0&&filtered.length)choose(filtered[0].id)
+ start=Math.max(0,Math.floor(idx/8)*8);queue()
+}
+function choose(id){current=rows.find(r=>r.id===id);el('shift').value=0;detail();queue()}
+function queue(){
+ el('total').textContent=filtered.length
+ el('list').innerHTML=filtered.slice(start,start+8).map(r=>`<button class="item ${r===current?'chosen':''}" onclick="choose('${r.id}')"><div>${r.id}<small>${D.names[r.guess]} · ${r.x[23].toFixed(1)} dBm</small></div><span class="pill ${r.prob>=cut?'flag':'ok'}">${pct(r.prob)}</span></button>`).join('')||'<p class=pad>No matches. The last selection stays open.</p>'
+ el('pages').textContent=filtered.length?`${start+1}–${Math.min(start+8,filtered.length)} of ${filtered.length}`:'0 links'
+ el('prev').disabled=start===0;el('next').disabled=start+8>=filtered.length
+}
+function scenario(){
+ let d=+el('shift').value,p=calc(current.x.map((v,i)=>i>=21?v+d:v)).p
+ el('delta').textContent=d.toFixed(1)+' dB'
+ el('result').innerHTML=`<b>${pct(p)} risk score</b><br>${p>=cut?'Flagged':'Below threshold'}<br><small>Original ${pct(current.prob)} · Scenario only</small>`
+}
+function detail(){
+ const r=current,show=el('actual').checked
+ el('ont').textContent=r.id;el('pattern').textContent=D.names[r.guess]+' · predicted'
+ el('status').innerHTML=`<span class="pill ${r.prob>=cut?'flag':'ok'}">${pct(r.prob)} risk score</span> &nbsp; ${r.x[23].toFixed(2)} dBm now`
+ const lo=Math.floor(Math.min(limit,...r.x,...r.forecast,...(show?r.y:[])))-1,hi=Math.ceil(Math.max(limit,...r.x,...r.forecast,...(show?r.y:[])))+1
+ const X=i=>57+618*i/29,Y=y=>30+209*(hi-y)/(hi-lo)
+ function trace(a,k,color,dash=''){return `<polyline stroke="${color}" stroke-width="3" stroke-dasharray="${dash}" stroke-linecap="round" stroke-linejoin="round" fill="none" points="${a.map((v,i)=>X(i+k)+','+Y(v)).join(' ')}"/>`}
+ el('plot').innerHTML=`<svg class=chart role="img" aria-label="Received power and six-hour forecast in dBm" viewBox="0 0 700 280" font-size="14" fill="#506684"><rect x="${X(23)}" y="24" width="${X(29)-X(23)}" height="218" fill="#f5f2ff"/><text x="5" y="15">dBm</text>${[0,1,2,3,4].map(i=>{let v=lo+(hi-lo)*i/4;return `<path stroke="#e0e6ee" d="M57 ${Y(v)}H675"/><text x="4" y="${Y(v)+5}">${v.toFixed(1)}</text>`}).join('')}${[0,5,11,17,23,29].map(i=>`<text x="${X(i)}" y="266" text-anchor="middle">${i===23?'Now':(i>23?'+':'')+(i-23)+'h'}</text>`).join('')}<path d="M57 ${Y(limit)}H675" stroke="#cb572a" stroke-dasharray="4 4"/><text x="62" y="${Y(limit)-6}" fill="#a94b20">−27</text>${trace(r.x,0,'#245cdd')}${trace([r.x[23],...r.forecast],23,'#7547d4','7 5')}${show?trace([r.x[23],...r.y],23,'#078468'):''}${r.x.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===23?5:2.5}" fill="#245cdd"><title>${i-23}h · ${v} dBm</title></circle>`).join('')}</svg>`
+ el('future').hidden=!show
+ el('outcome').textContent='Forecast low '+Math.min(...r.forecast).toFixed(2)+' dBm'+(show?` · Actual low ${Math.min(...r.y).toFixed(2)} dBm · ${eventOf(r)?'Low-power event':'No event'} · ${D.names[r.actual]} pattern`:' · Limit −27 dBm')
+ let c=calc(r.x).c,m=Math.max(...c.map(Math.abs))
+ el('drivers').innerHTML=c.map((v,i)=>[v,i]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0])).slice(0,4).map(([v,i])=>`<div class=row><small class=grow>${D.features[i]}</small><small>${v>0?'+':''}${v.toFixed(2)}</small></div><div class=meter><div style="width:${100*Math.abs(v)/m}%;background:${v>0?'#2357cd':'#078468'}"></div></div>`).join('')
+ scenario()
+}
+function exportRows(){
+ let lines=['id,synthetic,score,threshold,flag,estimated_pattern,rx_now_dbm,forecast_min_dbm,event_next_6h',...rows.map(r=>[r.id,true,r.prob,cut,r.prob>=cut,D.names[r.guess],r.x[23],Math.min(...r.forecast),+eventOf(r)].join(','))]
+ let a=document.createElement('a');a.download='fiber_synthetic_scores.csv';a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+reset()
+
+</script></html>
